@@ -33,12 +33,12 @@
             "mode": "rules",
             "rules": [
               {
-                "conditions": "下班时间 > 18:00\n晚休 == \"\"",
+                "conditions": "上班时间 <= 17:00\n下班时间 >= 18:30\n晚休 == \"\"",
                 "value": "0",
                 "readonly": false
               },
               {
-                "conditions": "下班时间 <= 18:00\n晚休 != \"\"",
+                "conditions": "上班时间 >= 18:00 || 下班时间 <= 18:00\n#晚休 != \"\"",
                 "value": "空",
                 "hidden": true,
                 "readonly": false
@@ -49,13 +49,13 @@
             "mode": "rules",
             "rules": [
               {
-                "conditions": "上班时间 >= 12:00\n午休 != \"\"",
+                "conditions": "上班时间 >= 12:00 || 下班时间 <= 12:00\n#午休 != \"\"",
                 "value": "空",
                 "readonly": false,
                 "hidden": true
               },
               {
-                "conditions": "上班时间 < 12:00\n午休 == \"\"",
+                "conditions": "上班时间 < 12:00 || 下班时间 > 14:00\n午休 == \"\"",
                 "value": "0",
                 "readonly": false
               }
@@ -175,23 +175,25 @@
     "gradScopeGlobal": true,
     "restDayColor": "#007d00",
     "restDayLabel": "休息",
-    "showRestInDetails": true,
+    "showRestInDetails": false,
     "luqinColor": "#0015ff",
-    "hideEarnings": true,
     "immersiveMode": true,
-    "recordSortDesc": true,
-    "widgetBackground": "light",
-    "widgetTransparency": 95,
+    "recordSortDesc": false,
+    "widgetBackground": "dark",
+    "widgetTransparency": 84,
     "widgetTransparentBorder": true,
     "widgetTextColor": "light",
     "widgetTextScrim": "off",
     "widgetShowClock": true,
     "widgetShowDate": true,
     "widgetShowLunar": true,
-    "autoShareAfterAdd": true,
+    "quickPanelFromNotification": true,
+    "quickPanelFromWidget": true,
+    "quickPanelFromIcon": false,
+    "maxBackupVersions": 10,
     "autoReadClipboard": true
   },
-  "backupDate": "2026-11-22T07:24:05.566Z",
+  "backupDate": "2026-12-18T03:42:25.897Z",
   "version": "2.0.0",
   "itemMergedFields": [
     "smartSubsidies",
